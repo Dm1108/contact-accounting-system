@@ -4,14 +4,13 @@ import java.util.Scanner;
 
 public class ContactAccountingSystem {
 
-    public static final String[] phoneNumbers = new String[5];
-    public static final String[] names = new String[5];
-    public static final Scanner scanner = new Scanner(System.in);
-    public static int PHONE_NUMBERS_COUNT = 0;
-    public static int NAMES_COUNT = 0;
+    private static final String[] phoneNumbers = new String[5];
+    private static final String[] names = new String[5];
+    private static final Scanner scanner = new Scanner(System.in);
+    private static int phoneNumbersCount = 0;
+    private static int namesCount = 0;
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
         while (true) {
             System.out.println("\nВарианты выбора действия: \n" +
                     "1. Добавить контакт \n" +
@@ -23,6 +22,7 @@ public class ContactAccountingSystem {
             while (true) {
                 if (scanner.hasNextInt()) {
                     int number = scanner.nextInt();
+                    scanner.nextLine();
                     System.out.println("Вы ввели цифру : " + number);
                     switch (number) {
                         case 1:
@@ -54,16 +54,16 @@ public class ContactAccountingSystem {
         }
     }
 
-    public static void addContact() {
-        if (NAMES_COUNT < names.length) {
+    private static void addContact() {
+        if (namesCount < names.length) {
             while (true) {
                 System.out.println("Введите имя: ");
                 String name = scanner.nextLine();
                 if (name.isBlank()) {
                     System.out.println("Вы не напечатали имя. Повторите ввод имени");
                 } else {
-                    names[NAMES_COUNT] = name;
-                    NAMES_COUNT++;
+                    names[namesCount] = name;
+                    namesCount++;
                     break;
                 }
             }
@@ -71,15 +71,15 @@ public class ContactAccountingSystem {
             System.out.println("Количество имен максимально. Новое имя добавить нельзя");
         }
 
-        if (PHONE_NUMBERS_COUNT < phoneNumbers.length) {
+        if (phoneNumbersCount < phoneNumbers.length) {
             while (true) {
                 System.out.println("Введите номер телефона:");
                 String phoneNumber = scanner.nextLine();
                 if (phoneNumber.isBlank()) {
                     System.out.println("Вы не напечатали номер телефона. Повторите ввод номера телефона");
                 } else {
-                    phoneNumbers[PHONE_NUMBERS_COUNT] = phoneNumber;
-                    PHONE_NUMBERS_COUNT++;
+                    phoneNumbers[phoneNumbersCount] = phoneNumber;
+                    phoneNumbersCount++;
                     break;
                 }
             }
@@ -88,20 +88,19 @@ public class ContactAccountingSystem {
         }
     }
 
-    public static void printContact(String[] names, String[] phoneNumbers) {
-        for (int i = 0; i < NAMES_COUNT; i++) {
+    private static void printContact(String[] names, String[] phoneNumbers) {
+        for (int i = 0; i < namesCount; i++) {
             System.out.println((i + 1) + ". " + names[i] + " - " + phoneNumbers[i]);
         }
     }
 
-
-    public static String findContact() {
+    private static String findContact() {
         System.out.println("Введите имя: ");
         String name = scanner.nextLine();
         int index = 0;
         boolean isFound = false;
         for (int i = 0; i < names.length; i++) {
-            if (names[i] != null && names[i].equals(name)) {
+            if (names[i] != null && names[i].equalsIgnoreCase(name)) {
                 index = i;
                 isFound = true;
                 break;
@@ -110,7 +109,7 @@ public class ContactAccountingSystem {
         return (isFound) ? (names[index] + " - " + phoneNumbers[index]) : ("Контакт с именем " + name + " не найден");
     }
 
-    public static void deleteContact() {
+    private static void deleteContact() {
         System.out.println("Введите имя для контакта, который нужно удалить");
         String name = scanner.nextLine();
         boolean isFound = false;
@@ -120,8 +119,8 @@ public class ContactAccountingSystem {
                 names[i] = null;
                 phoneNumbers[i] = null;
                 index = i;
-                PHONE_NUMBERS_COUNT--;
-                NAMES_COUNT--;
+                phoneNumbersCount--;
+                namesCount--;
                 isFound = true;
             }
         }
